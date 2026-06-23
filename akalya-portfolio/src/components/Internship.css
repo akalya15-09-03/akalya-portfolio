@@ -1,0 +1,113 @@
+.internship {
+  background: var(--navy-800);
+}
+
+.internship__header { margin-bottom: 3.5rem; }
+
+.timeline { position: relative; padding-left: 3rem; }
+
+.timeline__line {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blue-500), var(--cyan-400), transparent);
+  border-radius: 2px;
+}
+
+.timeline__item {
+  position: relative;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline__item:hover {
+  transform: translateX(6px);
+  border-color: rgba(77, 144, 254, 0.35);
+  box-shadow: var(--glow);
+}
+
+.timeline__dot {
+  position: absolute;
+  left: -3rem;
+  top: 2rem;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--blue-500), var(--cyan-400));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(29, 110, 245, 0.4);
+}
+
+.timeline__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.timeline__year {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan-400);
+  letter-spacing: 0.08em;
+}
+
+.timeline__badge {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  background: rgba(29, 110, 245, 0.12);
+  border: 1px solid rgba(29, 110, 245, 0.25);
+  border-radius: 100px;
+  color: var(--blue-300);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.timeline__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.timeline__company {
+  font-size: 0.85rem;
+  color: var(--blue-300);
+  margin-bottom: 0.9rem;
+  font-weight: 500;
+}
+
+.timeline__desc {
+  font-size: 0.9rem;
+  color: var(--white-dim);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.timeline__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timeline__skills span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 12px;
+  background: rgba(56, 217, 245, 0.07);
+  border: 1px solid rgba(56, 217, 245, 0.18);
+  border-radius: 6px;
+  color: var(--cyan-300);
+}
+
+@media (max-width: 600px) {
+  .timeline { padding-left: 2.5rem; }
+  .timeline__dot { left: -2.5rem; }
+  .timeline__item { padding: 1.5rem; }
+}

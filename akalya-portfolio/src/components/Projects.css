@@ -1,0 +1,201 @@
+.projects {
+  background: var(--navy-900);
+  position: relative;
+}
+
+.projects::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(56, 217, 245, 0.06) 0%, transparent 60%);
+}
+
+.projects__header { text-align: center; margin-bottom: 3.5rem; }
+.projects__subtitle { color: var(--white-dim); font-size: 0.97rem; }
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+/* Project Card */
+.project-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card--hovered {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(29, 110, 245, 0.12);
+  border-color: rgba(77, 144, 254, 0.3);
+}
+
+.project-card--hovered::before { opacity: 1; }
+
+/* Top bar (macOS style) */
+.project-card__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(0,0,0,0.15);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.project-card__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.project-card__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.project-card__dots span:nth-child(1) { background: #ff5f56; }
+.project-card__dots span:nth-child(2) { background: #ffbd2e; }
+.project-card__dots span:nth-child(3) { background: #27c93f; }
+
+.project-card__category {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--white-dim);
+  text-transform: uppercase;
+}
+
+/* Card body */
+.project-card__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem 0.75rem;
+}
+
+.project-card__emoji {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+}
+
+.project-card__desc {
+  padding: 0 1.75rem;
+  font-size: 0.875rem;
+  color: var(--white-dim);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+/* Features */
+.project-card__features {
+  list-style: none;
+  padding: 0 1.75rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.project-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--white-dim);
+}
+
+.project-card__features li svg {
+  color: var(--cyan-400);
+  flex-shrink: 0;
+}
+
+/* Tech badges */
+.project-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-card__tech-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  background: rgba(29, 110, 245, 0.1);
+  border: 1px solid rgba(29, 110, 245, 0.25);
+  border-radius: 6px;
+  color: var(--blue-300);
+}
+
+/* Actions */
+.project-card__actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.25rem 1.75rem;
+  border-top: 1px solid var(--glass-border);
+  margin-top: auto;
+}
+
+.project-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.project-card__btn--outline {
+  background: transparent;
+  color: var(--white-dim);
+  border: 1px solid var(--glass-border);
+}
+
+.project-card__btn--outline:hover {
+  border-color: var(--blue-400);
+  color: var(--blue-300);
+}
+
+.project-card__btn--primary {
+  background: linear-gradient(135deg, var(--blue-500), #0d44c0);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(29, 110, 245, 0.3);
+}
+
+.project-card__btn--primary:hover {
+  box-shadow: 0 0 28px rgba(29, 110, 245, 0.5);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 820px) {
+  .projects__grid { grid-template-columns: 1fr; }
+}
